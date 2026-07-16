@@ -2,6 +2,7 @@ import exception.BookNotAvailableException;
 import exception.DuplicateBookException;
 import exception.InvalidReturnException;
 import model.Book;
+import model.Member;
 import model.ReferenceBook;
 import serviece.Library;
 
@@ -16,23 +17,65 @@ public class Main {
 
         Library library = new Library();
 
+        // Default Books
         try {
-            library.addBook(new Book(101, "Java Programming", "James Gosling"));
-            library.addBook(new Book(102, "Spring Boot", "Rod Johnson"));
-            library.addBook(new ReferenceBook(103, "Data Structures", "Mark Allen", "Reference"));
+
+            library.addBook(new Book(101,
+                    "Java Programming",
+                    "James Gosling"));
+
+            library.addBook(new Book(102,
+                    "Spring Boot",
+                    "Rod Johnson"));
+
+            library.addBook(new Book(103,
+                    "Data Structures",
+                    "Mark Allen"));
+
+            library.addBook(new ReferenceBook(
+                    201,
+                    "Java Complete Reference",
+                    "Herbert Schildt",
+                    "Reference"));
+
         } catch (DuplicateBookException e) {
+
             System.out.println(e.getMessage());
+
         }
 
-        while (true) {
+        // Default Members
 
-            System.out.println("\n========== LIBRARY MANAGEMENT SYSTEM ==========");
-            System.out.println("1. Add Book");
-            System.out.println("2. Issue Book");
-            System.out.println("3. Return Book");
-            System.out.println("4. Display Available Books");
-            System.out.println("5. Exit");
-            System.out.print("Enter Choice : ");
+        library.addMember(
+                new Member(
+                        1,
+                        "Tharun",
+                        "tharun@gmail.com",
+                        "9876543210"));
+
+        library.addMember(
+                new Member(
+                        2,
+                        "Rahul",
+                        "rahul@gmail.com",
+                        "9876543211"));
+
+        while (true) {
+            System.out.println("======================================");
+            System.out.println("      LIBRARY MANAGEMENT SYSTEM");
+            System.out.println("======================================");
+            System.out.println("1. Register Member");
+            System.out.println("2. Add Book");
+            System.out.println("3. Issue Book");
+            System.out.println("4. Return Book");
+            System.out.println("5. Display Available Books");
+            System.out.println("6. Display Issued Books");
+            System.out.println("7. Display Members");
+            System.out.println("8. Search Book by ID");
+            System.out.println("9. Search Book by Title");
+            System.out.println("10. Library Report");
+            System.out.println("11. Exit");
+            System.out.print("\nEnter Choice : ");
 
             try {
 
@@ -40,59 +83,176 @@ public class Main {
 
                 switch (choice) {
 
+                    // Register Member
                     case 1:
 
-                        System.out.print("Enter Book ID : ");
-                        int id = sc.nextInt();
+                        System.out.print("Enter Member ID : ");
+                        int memberId = sc.nextInt();
+                        sc.nextLine();
 
-                        if (id <= 0) {
-                            throw new IllegalArgumentException("Book ID must be greater than 0.");
-                        }
+                        System.out.print("Enter Member Name : ");
+                        String memberName = sc.nextLine();
+
+                        System.out.print("Enter Email : ");
+                        String email = sc.nextLine();
+
+                        System.out.print("Enter Phone Number : ");
+                        String phone = sc.nextLine();
+
+                        library.addMember(
+                                new Member(
+                                        memberId,
+                                        memberName,
+                                        email,
+                                        phone));
+
+                        break;
+
+                    // Add Book
+                    case 2:
+
+                        System.out.println("\n1. Normal Book");
+                        System.out.println("2. Reference Book");
+
+                        System.out.print("Choose Type : ");
+                        int type = sc.nextInt();
+
+                        System.out.print("Book ID : ");
+                        int bookId = sc.nextInt();
 
                         sc.nextLine();
 
-                        System.out.print("Enter Title : ");
+                        System.out.print("Title : ");
                         String title = sc.nextLine();
 
-                        System.out.print("Enter Author : ");
+                        System.out.print("Author : ");
                         String author = sc.nextLine();
 
-                        library.addBook(new Book(id, title, author));
+                        if (type == 1) {
+
+                            library.addBook(
+                                    new Book(
+                                            bookId,
+                                            title,
+                                            author));
+
+                        }
+
+                        else if (type == 2) {
+
+                            System.out.print("Category : ");
+
+                            String category = sc.nextLine();
+
+                            library.addBook(
+                                    new ReferenceBook(
+                                            bookId,
+                                            title,
+                                            author,
+                                            category));
+
+                        }
+
+                        else {
+
+                            System.out.println("Invalid Book Type.");
+
+                        }
 
                         break;
-
-                    case 2:
-
-                        System.out.print("Enter Book ID : ");
-                        id = sc.nextInt();
-
-                        library.issueBook(id);
-
-                        break;
-
+                    // Issue Book
                     case 3:
 
-                        System.out.print("Enter Book ID : ");
-                        id = sc.nextInt();
+                        System.out.print("Enter Member ID : ");
+                        memberId = sc.nextInt();
 
-                        library.returnBook(id);
+                        System.out.print("Enter Book ID : ");
+                        bookId = sc.nextInt();
+
+                        library.issueBook(bookId, memberId);
 
                         break;
 
+                    // Return Book
                     case 4:
+
+                        System.out.print("Enter Member ID : ");
+                        memberId = sc.nextInt();
+
+                        System.out.print("Enter Book ID : ");
+                        bookId = sc.nextInt();
+
+                        library.returnBook(bookId, memberId);
+
+                        break;
+
+                    // Display Available Books
+                    case 5:
 
                         library.displayAvailableBooks();
 
                         break;
 
-                    case 5:
+                    // Display Issued Books
+                    case 6:
 
-                        System.out.println("Thank You!");
+                        library.displayIssuedBooks();
+
+                        break;
+
+                    // Display Members
+                    case 7:
+
+                        library.displayMembers();
+
+                        break;
+
+                    // Library Report
+                    // Search Book by ID
+                    case 8:
+
+                        System.out.print("Enter Book ID : ");
+                        int searchId = sc.nextInt();
+
+                        library.searchBookById(searchId);
+
+                        break;
+
+// Search Book by Title
+                    case 9:
+
+                        sc.nextLine();
+
+                        System.out.print("Enter Book Title : ");
+                        String searchTitle = sc.nextLine();
+
+                        library.searchBookByTitle(searchTitle);
+
+                        break;
+
+// Library Report
+                    case 10:
+
+                        library.displayStatistics();
+
+                        break;
+
+// Exit
+                    case 11:
+
+                        System.out.println("\n====================================");
+                        System.out.println("Thank You For Using");
+                        System.out.println("Library Management System");
+                        System.out.println("====================================");
+
+                        sc.close();
                         System.exit(0);
+
+                        break;
 
                     default:
 
-                        System.out.println("Invalid Choice.");
+                        System.out.println("Invalid Choice!");
 
                 }
 
@@ -100,39 +260,40 @@ public class Main {
 
             catch (InputMismatchException e) {
 
-                System.out.println("Invalid Input! Numbers only.");
+                System.out.println("\nInvalid Input!");
+                System.out.println("Please enter numbers where required.");
 
                 sc.nextLine();
 
             }
 
-            catch (IllegalArgumentException e) {
-
-                System.out.println(e.getMessage());
-
-            }
-
             catch (DuplicateBookException e) {
 
-                System.out.println(e.getMessage());
+                System.out.println("\nError : " + e.getMessage());
 
             }
 
             catch (BookNotAvailableException e) {
 
-                System.out.println(e.getMessage());
+                System.out.println("\nError : " + e.getMessage());
 
             }
 
             catch (InvalidReturnException e) {
 
-                System.out.println(e.getMessage());
+                System.out.println("\nError : " + e.getMessage());
+
+            }
+
+            catch (IllegalArgumentException e) {
+
+                System.out.println("\nValidation Error : " + e.getMessage());
 
             }
 
             catch (Exception e) {
 
-                System.out.println("Unexpected Error : " + e.getMessage());
+                System.out.println("\nUnexpected Error : " + e.getMessage());
 
             }
 
